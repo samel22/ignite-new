@@ -12,7 +12,7 @@
   <!-- AOS Animation -->
   <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
 
-  <!-- GSAP (for future use) -->
+  <!-- GSAP -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 
@@ -104,7 +104,7 @@
       background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
 
-    /* About */
+    /* About, Testimonials, Mentors, Team, Prizes */
     .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto; }
     .about-card {
       background: rgba(255,255,255,0.05); padding: 2rem; border-radius: 20px; backdrop-filter: blur(10px);
@@ -142,7 +142,7 @@
       <a href="#prizes">Prizes</a>
       <a href="#testimonials">Testimonials</a>
       <a href="#mentors">Mentors</a>
-      <a href="#past-teams">Past Teams</a>
+      <a href="#team">Team Formation</a>
       <a href="#faq">FAQ</a>
       <a href="#register">Register</a>
     </div>
@@ -200,6 +200,90 @@
     </div>
   </section>
 
+  <!-- Prizes Section -->
+  <section id="prizes">
+    <h2 class="section-title" data-aos="fade-up">Prizes</h2>
+    <div class="about-grid">
+      <div class="about-card" data-aos="fade-right">
+        <h3>1st Prize</h3>
+        <p>₹1,00,000 + Investor Pitch Opportunity</p>
+      </div>
+      <div class="about-card" data-aos="fade-up">
+        <h3>2nd Prize</h3>
+        <p>₹50,000 + Mentorship Sessions</p>
+      </div>
+      <div class="about-card" data-aos="fade-left">
+        <h3>3rd Prize</h3>
+        <p>₹25,000 + Startup Kit</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials">
+    <h2 class="section-title" data-aos="fade-up">What Participants Say</h2>
+    <div class="about-grid">
+      <div class="about-card" data-aos="fade-right">
+        <p>"IGNITE 2024 was a life-changing experience! My team and I built our first MVP in just 48 hours." – <strong>Riya S.</strong></p>
+      </div>
+      <div class="about-card" data-aos="fade-up">
+        <p>"The mentors were amazing. They guided us through every step of the startup journey." – <strong>Arjun K.</strong></p>
+      </div>
+      <div class="about-card" data-aos="fade-left">
+        <p>"Collaborating with like-minded dreamers was inspiring. Highly recommend!" – <strong>Neha P.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mentors Section -->
+  <section id="mentors">
+    <h2 class="section-title" data-aos="fade-up">Meet Our Mentors</h2>
+    <div class="about-grid">
+      <div class="about-card" data-aos="fade-right">
+        <img src="mentor1.jpg" alt="Mentor 1" style="width:100%; border-radius:15px; margin-bottom:1rem;">
+        <h3>Dr. Neel Shah</h3>
+        <p>Startup Strategy & Fundraising Expert</p>
+      </div>
+      <div class="about-card" data-aos="fade-up">
+        <img src="mentor2.jpg" alt="Mentor 2" style="width:100%; border-radius:15px; margin-bottom:1rem;">
+        <h3>Ms. Priya Verma</h3>
+        <p>Product Design & UX Mentor</p>
+      </div>
+      <div class="about-card" data-aos="fade-left">
+        <img src="mentor3.jpg" alt="Mentor 3" style="width:100%; border-radius:15px; margin-bottom:1rem;">
+        <h3>Mr. Karan Mehta</h3>
+        <p>Tech & AI Startup Mentor</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Formation Section -->
+  <section id="team">
+    <h2 class="section-title" data-aos="fade-up">Team Formation</h2>
+    <p style="text-align:center; max-width:800px; margin:0 auto;" data-aos="fade-up">
+      Can't find a team? Use our team formation platform to connect with other participants. Collaborate and pick your skills to complement your team.
+    </p>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq">
+    <h2 class="section-title" data-aos="fade-up">Frequently Asked Questions</h2>
+    <div class="about-grid">
+      <div class="about-card" data-aos="fade-right">
+        <h3>Who can participate?</h3>
+        <p>Any student, professional, or entrepreneur with a startup idea.</p>
+      </div>
+      <div class="about-card" data-aos="fade-up">
+        <h3>Do I need prior experience?</h3>
+        <p>No, beginners and experts alike are welcome.</p>
+      </div>
+      <div class="about-card" data-aos="fade-left">
+        <h3>Is there a registration fee?</h3>
+        <p>Currently, registration is free for all participants.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- Footer -->
   <footer>
     <p>© 2025 IGNITE. All Rights Reserved. | <a href="#">Privacy Policy</a></p>
@@ -208,7 +292,6 @@
   <!-- AOS JS -->
   <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
   <script>
-    // Initialize AOS
     AOS.init({ duration: 1000 });
 
     // Countdown Timer
@@ -238,7 +321,7 @@
       el.querySelector('.timeline-content').classList.toggle('expanded');
     }
 
-    // FIRE PARTICLES SYSTEM
+    // FIRE PARTICLES
     const fireContainer = document.getElementById('fire-container');
     const heroSection = document.getElementById('hero');
     let fireInterval = null;
@@ -257,38 +340,22 @@
     }
 
     function startFire() {
-      if (!fireInterval) {
-        fireInterval = setInterval(createFireParticle, 70);
-      }
+      if (!fireInterval) fireInterval = setInterval(createFireParticle, 70);
     }
 
     function stopFire() {
-      if (fireInterval) {
-        clearInterval(fireInterval);
-        fireInterval = null;
-      }
+      if (fireInterval) { clearInterval(fireInterval); fireInterval = null; }
     }
 
-    // Start fire immediately
     startFire();
-
-    // Observe hero section visibility
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          startFire();
-        } else {
-          stopFire();
-        }
-      });
+      entries.forEach(entry => entry.isIntersecting ? startFire() : stopFire());
     }, { threshold: 0.1 });
-
     observer.observe(heroSection);
 
     // Registration placeholder
-    function openForm() {
-      alert("Registration form coming soon!");
-    }
+    function openForm() { alert("Registration form coming soon!"); }
   </script>
 </body>
 </html>
+
